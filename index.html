@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Work+Sans:wght@300;400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&amp;display=swap">
+<style>
+  body { margin: 0; background: #ebe6de; color: #262626; font-family: "Work Sans", sans-serif; }
+  a { color: #262626; text-decoration: none; }
+  a:hover { color: #857f78; }
+  input, textarea, button { font: inherit; color: inherit; }
+  html { scroll-behavior: smooth; }
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1.5s cubic-bezier(.22,.61,.36,1), transform 1.5s cubic-bezier(.22,.61,.36,1); }
+  [data-reveal].is-in { opacity: 1; transform: none; }
+  [data-reveal-sec] { opacity: 0; transform: translateY(60px); transition: opacity 1.8s cubic-bezier(.22,.61,.36,1), transform 1.8s cubic-bezier(.22,.61,.36,1); }
+  [data-reveal-sec].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } [data-reveal], [data-reveal-sec] { opacity: 1; transform: none; transition: none; } }
+  form button:disabled { opacity: 0.3; cursor: default !important; }
+  @media (max-width: 700px) { [data-m="desk-bg"] { display: none; } }
+  body { -webkit-text-size-adjust: 100%; }
+  main > section, main > * > section { container-type: inline-size; }
+  [data-m="person"] > * { position: static !important; width: auto !important; }
+  [data-m="person"] > p:first-child { white-space: nowrap; }
+  [data-m="rule"] { width: 48px !important; height: 1px !important; flex-shrink: 0; margin: 4px 0 !important; }
+  @media all {
+    h2[style*="50px"] { font-size: 38px !important; }
+    [data-m="open-card"] { padding: 28px 20px !important; max-width: 100% !important; }
+    [data-m="open-card"] h1 span[style*="50px"] { font-size: 38px !important; }
+    [data-m="couple-box"] { aspect-ratio: auto !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    [data-m="couple-box"] > * { position: relative !important; left: auto !important; top: auto !important; transform: none !important; }
+    [data-m="couple-box"] > h2 { width: 100% !important; margin-top: 8px !important; }
+    [data-m="couple-box"] > div[aria-hidden] { margin-top: 20px; width: 180px !important; }
+    [data-m="couple-box"] { width: 100% !important; }
+    [data-m="polaroid"] { width: min(76%, calc((100svh - 390px) * 0.8)) !important; margin-top: 28px; transform: rotate(-2deg) !important; }
+    [data-m="people"] { width: 100%; height: 132px; margin-top: 22px; }
+    [data-m="person"] { position: absolute !important; inset: 0 !important; width: auto !important; display: flex; flex-direction: column; align-items: center !important; gap: 0 !important; }
+    [data-m="person"] > * { position: static !important; width: auto !important; text-align: center !important; justify-content: center !important; }
+    [data-m="person"] > p:nth-child(2) { margin-top: 10px !important; }
+    [data-m="rule"] { width: 48px !important; margin: 12px 0 !important; }
+    [data-m="story-box"] { aspect-ratio: 16 / 10 !important; }
+    [data-m="story-box"] > div { top: 24px !important; padding: 12px 16px !important; }
+    [data-m="story-box"] > img { object-position: center 92% !important; }
+    [data-m="dv-box"] { min-height: 0 !important; padding: 26px 22px !important; gap: 12px !important; }
+    [data-m="dv-box"] > p { margin: 4px 0 !important; }
+    [data-m="dv-box"] > a { margin-top: 6px !important; }
+    [data-m="when-pad"] { padding: 44px 20px !important; }
+    [data-m="dv-wrap"] { padding: 20px !important; background: #f6f4f1 !important; }
+    [data-m="dv-wrap"] > div { background: #ffffff; border: 1px solid rgba(38,38,38,0.2); outline: 1px solid rgba(38,38,38,0.12); outline-offset: -8px; box-shadow: 0 10px 24px rgba(38,38,38,0.08); }
+    [data-m="dv-wrap"] > div > div + div { border-top: 1px solid rgba(38,38,38,0.15); margin: 0 28px; }
+    [data-m="dv-wrap"] > div { gap: 0 !important; }
+    [data-m="tl"] { padding: 0 !important; }
+    [data-m="tl"] > div { max-width: none !important; }
+    #dress { padding: 0 14px !important; }
+    [data-m="strip"] { flex: 1 1 100% !important; max-width: none !important; flex-direction: row !important; gap: 6px !important; }
+    [data-m="strip"] > div { flex: 1 1 0 !important; min-height: 0 !important; aspect-ratio: 4 / 5; }
+    [data-m="dress-mid"] { padding: 40px 0 !important; }
+    [data-m="palette"] li > span:last-child { font-size: 11px !important; letter-spacing: 0.1em !important; }
+    #rsvp { padding: 28px 14px !important; }
+    #rsvp > img { object-position: 72% 30% !important; }
+    [data-m="rsvp-inner"] { padding: 24px 18px !important; }
+    [data-m="gift-dl"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+    #faq { padding: 36px 20px !important; }
+    #faq > dl { margin-top: 28px !important; }
+  }
+</style>
+</helmet>
+<sc-if value="{{ showLoader }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:2000;background:#ebe6de;display:flex;align-items:center;justify-content:center;transition:opacity 700ms ease;opacity:{{ loaderOpacity }}">
+  <div style="display:flex;align-items:baseline;font-family:'Work Sans',sans-serif;font-weight:300;font-size:16px;letter-spacing:0.1em;line-height:1;color:#262626;text-transform:uppercase">
+    <span>L</span>
+    <span style="position:relative;top:1px;display:block;width:18px;margin:0 2px 0 0">
+      <svg viewBox="0 0 24 20" style="position:absolute;left:31.5%;top:-2px;transform:translateX(-50%);width:14%;height:auto;overflow:visible"><path d="M6 1h12l5 6-11 12L1 7z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"></path><path d="M1 7h22M9 1 7 7l5 12 5-12-2-6" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round"></path></svg>
+      <img src="assets/monogram-alpha.png" alt="" style="display:block;width:100%;height:auto">
+    </span>
+    <span>ding...</span>
+  </div>
+</div>
+</sc-if>
+<img src="assets/desktop-bg-2.jpg" alt="" aria-hidden="true" data-m="desk-bg" style="position:fixed;top:0;left:0;width:calc(50vw - 240px);height:100vh;object-fit:cover;object-position:30% 50%;z-index:-1;pointer-events:none">
+<img src="assets/desktop-bg-2.jpg" alt="" aria-hidden="true" data-m="desk-bg" style="position:fixed;top:0;right:0;width:calc(50vw - 240px);height:100vh;object-fit:cover;object-position:78% 50%;z-index:-1;pointer-events:none">
+<main style="width:100%;max-width:480px;margin:0 auto;box-shadow:0 0 60px rgba(38,38,38,0.12);overflow-x:clip;background:#ffffff;color:#262626;font-family:'Work Sans',sans-serif">
+
+  <section id="opening" style="position:relative;min-height:100svh;width:100%;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0 20px;isolation:isolate">
+    <img src="assets/cover.jpg" alt="Oliver and Angela reaching for each other's hands" style="position: absolute; top: -9px; left: -2px; width: calc(100% + 4px); height: calc(100% + 18px); object-fit: cover; object-position: 40% 50%; z-index: -2">
+    <div data-m="open-card" style="position:relative;width:100%;max-width:clamp(320px,62cqw,620px);box-sizing:border-box;margin:0 auto;background:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.9);padding:clamp(20px,3.5vh,48px) clamp(24px,5cqw,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;min-width:0">
+      <p style="font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#857f78">the wedding of</p>
+      <h1 style="margin-top:clamp(8px,1.6vh,18px);font-family:'Instrument Serif',serif;font-size:clamp(24px,4.6cqw,70px);font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#262626;max-width:100%;overflow-wrap:break-word"><span style="display: block; font-size: 50px">Oliver vieri tantra</span><span style="display: block; margin: clamp(2px,0.8vh,10px) 0; font-size: clamp(22px,2.6cqw,36px); font-style: italic; letter-spacing: 0.06em; text-transform: none">&amp;</span><span style="display: block; white-space: nowrap; font-size: 50px">Angela utomo</span></h1>
+      <div aria-hidden="true" style="margin-top:clamp(10px,1.8vh,20px);display:flex;align-items:center;gap:14px;width:min(100%,220px)">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+      </div>
+      <p style="margin-top:clamp(10px,1.8vh,20px);max-width:440px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;letter-spacing:0;color:#262626">Dear {{ partyName }}, <br>We joyfully invite you to celebrate with us.&nbsp;</p>
+      <button type="button" onClick="{{ openInvitation }}" style="margin-top:clamp(12px,2vh,24px);background:transparent;border:1px solid #262626;padding:15px 44px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.28em;color:#262626;cursor:pointer;transition:background-color 300ms, color 300ms, border-color 300ms" style-hover="background:#262626;color:#ffffff;border-color:#262626">Open</button>
+    </div>
+  </section>
+
+  <sc-if value="{{ opened }}" hint-placeholder-val="{{ true }}">
+  
+
+  <section id="couple" ref="{{ coupleSecRef }}" style="position:relative;height:450svh;padding:0 24px;max-width:1100px;margin:0 auto;box-sizing:border-box"><div style="position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center">
+    
+  <div data-m="couple-box" style="position:relative;width:min(100%, calc(100svh - 40px));max-width:1000px;margin:0 auto;aspect-ratio:1000 / 1000">
+      <p style="position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#857f78">meet the</p>
+      <h2 style="position:absolute;left:50%;top:4%;transform:translateX(-50%);margin:0;width:80%;text-align:center;font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#262626">BRIDE &amp; GROOM</h2>
+      <div aria-hidden="true" style="position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:min(60%,220px)">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+      </div>
+      <div data-m="polaroid" style="position:absolute;left:25%;top:20%;width:50%;box-sizing:border-box;background:#fdfcfa;padding:clamp(10px,1.6cqw,18px) clamp(10px,1.6cqw,18px) clamp(40px,6cqw,72px);box-shadow:0 1px 2px rgba(38,38,38,0.12), 0 16px 34px rgba(38,38,38,0.16);transform:rotate(-2deg)">
+        <div aria-hidden="true" style="position:absolute;left:50%;top:clamp(-12px,-1.2cqw,-8px);transform:translateX(-50%) rotate(3deg);width:28%;height:clamp(16px,2.2cqw,26px);background:rgba(221,199,168,0.55)"></div>
+        <div style="position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(38,38,38,0.08)">
+          <img src="assets/couple-bench-2.jpg" alt="Angela standing behind a mosaic bench, Oliver reclining on it" ref="{{ coupleImgRef }}" style="display:block;width:100%;height:auto;object-fit:cover;will-change:transform">
+        </div>
+        <p style="position:absolute;left:0;right:0;bottom:clamp(10px,1.8cqw,22px);margin:0;text-align:center;font-family:'Instrument Serif',serif;font-size:clamp(14px,1.8cqw,20px);font-style:italic;color:#5c564f">and together, a new chapter begins</p>
+      </div>
+      
+      
+      <div data-m="people"><div data-m="person" ref="{{ groomRef }}" style="position:absolute;left:1%;top:58%;width:22%;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px"><p style="position:absolute;left:1%;top:58%;width:22%;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;text-align:right;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.24em;color:#857f78"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:16px;height:16px;flex-shrink:0"><path d="M10.2 8.6 3.8 6.2v11.6l6.4-2.4M13.8 8.6l6.4-2.4v11.6l-6.4-2.4" fill="none" stroke="#857f78" stroke-width="1.2" stroke-linejoin="round"></path><rect x="10.2" y="9.4" width="3.6" height="5.2" rx="1" fill="none" stroke="#857f78" stroke-width="1.2"></rect></svg><span>'THE <b>GROOM</b>'</span></p>
+      <p style="position:absolute;left:1%;top:61.5%;width:22%;margin:0;text-align:right;font-family:'Instrument Serif',serif;font-size:clamp(22px,3.2cqw,38px);font-weight:300;line-height:1.2;letter-spacing:-0.005em;color:#262626">Oliver Vieri Tantra</p>
+      <div data-m="rule" aria-hidden="true" style="position:absolute;left:13%;top:66%;width:10%;height:1px;background:rgba(38,38,38,0.28)"></div>
+      <p style="position:absolute;left:1%;top:67%;width:22%;margin:0;text-align:right;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;letter-spacing:0;color:#857f78">son of Peter Tantra <br>&amp; Ugahary Yovvy Chandra</p></div>
+      
+      
+      <div data-m="person" ref="{{ brideRef }}" style="position:absolute;left:77%;top:36%;width:22%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px"><p style="position:absolute;left:77%;top:36%;width:22%;margin:0;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.24em;color:#857f78"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:16px;height:16px;flex-shrink:0"><path d="M12 21V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 12c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="none" stroke="#857f78" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>'THE <b>BRIDE</b>'</span></p>
+      <p style="position:absolute;left:77%;top:39.5%;width:22%;margin:0;font-family:'Instrument Serif',serif;font-size:clamp(22px,3.2cqw,38px);font-weight:300;line-height:1.2;letter-spacing:-0.005em;color:#262626">Angela Utomo</p>
+      <div data-m="rule" aria-hidden="true" style="position:absolute;left:77%;top:44%;width:10%;height:1px;background:rgba(38,38,38,0.28)"></div>
+      <p style="position:absolute;left:77%;top:45%;width:22%;margin:0;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;letter-spacing:0;color:#857f78">daughter of Utomo Linan Lie <br>&amp; Meylia Suminto</p></div></div>
+      <p data-m="scroll-hint" ref="{{ scrollHintRef }}" style="margin:10px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.22em;color:#857f78;transition:opacity 300ms">Keep scrolling<svg aria-hidden="true" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6" fill="none" stroke="#857f78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></p>
+    </div></div></section>
+  <section id="verse" style="padding:44px 32px;text-align:center">
+    <p style="margin:0 auto;max-width:320px;font-family:'Instrument Serif',serif;font-size:18px;font-style:italic;font-weight:300;line-height:1.3;color:#262626;text-wrap:balance">“We love because he loved us first.”</p>
+    <p style="margin:14px 0 0;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.22em;color:#857f78">1 John 4:19</p>
+  </section><section id="story" style="padding:0 0 40px">
+    <div data-m="story-box" style="position:relative;width:100%;overflow:hidden;aspect-ratio:2.27" ref="{{ storyBoxRef }}">
+      <img src="assets/story-inset.jpg" alt="Oliver and Angela laughing over records in the shop" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 16%;transform-origin:center center" ref="{{ storyImgRef }}">
+      <div style="position: absolute; left: 50%; top: 38px; transform: translateX(-50%); width: 80%; max-width: 900px; text-align: center; box-sizing: border-box; padding: clamp(16px,3cqw,36px); background: rgba(0,0,0,0.42)">
+        <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:16px;font-weight:300;font-style:italic;text-transform:lowercase;line-height:1.2;letter-spacing:normal;color:#ffffff">our</h2><h2 style="margin:4px 0 0;font-family:'Instrument Serif',serif;font-size:48px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#ffffff">STORY</h2>
+      </div>
+      
+    </div>
+    <div style="max-width:680px;margin:0 auto;padding:0 24px;text-align:center">
+    <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">Ours was a classic meet cute in college, 2017, where fate brought us together at the same place at the same time, and we became close friends. It lasted even through various changes, including the move out from our hometown, Jakarta, to Melbourne, a city still strange to us both then.</p>
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">As we built our new lives brick by brick, side by side in the new city, we constantly supported each other and grew even closer over the years – as our relationship was slowly brewing into something special. In 2020, it officially grew into a romance: and thence our chapters became aligned. Him and her became us.</p>
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">Birthdays, pandemics, illness, and celebrations we thus passed together. Countless meals, wine tastings, gallery visits, traveling, life discussions, and laughters we shared together. As we grew into adulthood together, holding each other's hand, and the strange city around us turned into a warm place we called home, we knew that our story isn't finished. Rather, a lifetime worth of stories are waiting ahead of us.</p>
+      <p style="font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">And so, this latest celebration marks the beginning of our renewed commitment to all the future chapters that are yet to be written.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="when" style="position:relative;width:100%;box-sizing:border-box;padding:0;overflow:hidden;isolation:isolate">
+    <div data-m="when-pad" style="position:relative;overflow:hidden;box-sizing:border-box;padding:96px 24px">
+    <img src="assets/celebration-bg.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 0%;z-index:0">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55))"></div>
+    <div style="position:relative;z-index:2;max-width:1400px;margin:0 auto">
+    <div style="text-align:center">
+      <p style="margin:0;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;line-height:1.2;color:#ffffff">when &amp; where</p>
+      <h2 style="margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#ffffff">The celebration</h2>
+    </div>
+    <sc-if value="{{ showCountdown }}" hint-placeholder-val="{{ true }}">
+      <div aria-hidden="true" style="margin:28px auto 0;display:flex;align-items:center;gap:14px;width:min(70%,260px)">
+        <span style="flex:1;height:1px;background:rgba(255,255,255,0.55)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0;filter:brightness(0) invert(1)">
+        <span style="flex:1;height:1px;background:rgba(255,255,255,0.55)"></span>
+      </div>
+      <p style="margin:20px 0 0;text-align:center;font-family:'Instrument Serif',serif;font-size:clamp(17px,2.2cqw,22px);font-weight:400;font-style:italic;color:#ffffff">Counting the days until two become one</p>
+      <div style="margin-top:16px;display:flex;justify-content:center;gap:clamp(20px,4cqw,56px)">
+        <div style="text-align:center">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(24px,3.4cqw,44px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:#ffffff">{{ cdDays }}</div>
+          <div style="margin-top:10px;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.18em;color:#ffffff">days</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(24px,3.4cqw,44px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:#ffffff">{{ cdHours }}</div>
+          <div style="margin-top:10px;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.18em;color:#ffffff">hours</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(24px,3.4cqw,44px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:#ffffff">{{ cdMinutes }}</div>
+          <div style="margin-top:10px;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.18em;color:#ffffff">minutes</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(24px,3.4cqw,44px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:#ffffff">{{ cdSeconds }}</div>
+          <div style="margin-top:10px;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.18em;color:#ffffff">seconds</div>
+        </div>
+      </div>
+    </sc-if>
+    </div>
+    </div>
+    <div data-m="dv-wrap" style="background:#f6f4f1;padding:clamp(32px,5cqw,64px) clamp(20px,4cqw,56px)"><div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,3cqw,36px)">
+      <div style="box-sizing:border-box">
+      <div data-m="dv-box" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;box-sizing:border-box;padding:36px 28px;min-height:340px">
+        <svg aria-hidden="true" viewBox="0 0 24 24" style="position:relative;width:22px;height:22px"><path d="M7 2v3M17 2v3M3.5 8.5h17M4.5 5h15a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="#262626" stroke-width="1.2" stroke-linecap="round"></path><path d="M12 17.2c-1.8-1.3-3-2.3-3-3.6a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.3-1.2 2.3-3 3.6z" fill="none" stroke="#262626" stroke-width="1.1" stroke-linejoin="round"></path></svg>
+        <span style="position:relative;margin-top:-8px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.2em;color:#262626">date</span>
+        <p style="position:relative;margin:auto 0;font-family:'Instrument Serif',serif;font-size:clamp(24px,3cqw,30px);font-weight:400;line-height:1.2;letter-spacing:-0.005em;color:#262626">Saturday, 28 August 2027</p>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Wedding%20of%20Oliver%20Vieri%20%26%20Angela%20Utomo&amp;dates=20270828T160000/20270828T210000&amp;ctz=Asia%2FMakassar&amp;location=Amarta%20Beach%20Retreat%2C%20Banjar%20Pasut%2C%20Desa%20Tibubiu%2C%20Kerambitan%2C%20Tabanan%2C%20Bali%2082161%2C%20Indonesia&amp;details=Join%20Oliver%20Vieri%20and%20Angela%20Utomo%20for%20their%20wedding%20at%20Amarta%20Beach%20Retreat%2C%20Tabanan%2C%20Bali.%0A%0AGETTING%20THERE%0A%E2%80%A2%20Shuttle%20from%20La%20Tropica%2C%20Canggu%20departs%202.00%E2%80%933.00%20PM%0A%E2%80%A2%20Please%20arrive%20by%203.45%20PM%0A%0AORDER%20OF%20CELEBRATION%0A%E2%80%A2%204.00%20PM%20%C2%B7%20Holy%20Matrimony%0A%E2%80%A2%205.00%20PM%20%C2%B7%20Cocktail%20Hour%0A%E2%80%A2%207.00%20PM%20%C2%B7%20Dinner%20Reception%0A%E2%80%A2%2010.00%20PM%20%C2%B7%20Afterparty%0A%0ADRESS%20CODE%0A%E2%80%A2%20Garden%20formal%0A%E2%80%A2%20No%20white%20for%20ladies%0A%E2%80%A2%20No%20batik%20for%20men" target="_blank" rel="noopener noreferrer" style="position:relative;margin-top:auto;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(38,38,38,0.4);padding-bottom:6px;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.16em;color:#262626" style-hover="border-bottom-color:#262626;color:#262626"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0"><path d="M7 2v3M17 2v3M3.5 8.5h17M4.5 5h15a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="#262626" stroke-width="1.6" stroke-linecap="round"></path></svg>Add to Google Calendar</a>
+      </div>
+      </div>
+      <div style="box-sizing:border-box">
+      <div data-m="dv-box" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;box-sizing:border-box;padding:36px 28px;min-height:340px">
+        <svg aria-hidden="true" viewBox="0 0 24 24" style="position:relative;width:22px;height:22px"><path d="M3 20h18M5 20v-8h14v8M3.5 12 12 5l8.5 7M10 20v-4.5h4V20" fill="none" stroke="#262626" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position:relative;margin-top:-8px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.2em;color:#262626">venue</span>
+        <p style="position:relative;margin: 0; font-family: 'Instrument Serif',serif; font-size: clamp(24px,3cqw,30px); font-weight: 400; color: #262626; text-transform: none; line-height:1.2; letter-spacing: -0.005em">Amarta Beach Retreat</p>
+        <p style="position:relative;margin:-8px 0 0;font-size:14px;font-weight:400;line-height:1.85;color:#262626">Tabanan, Bali, Indonesia</p>
+        <a href="https://www.google.com/maps/place/amarta+beach+retreat/data=!4m2!3m1!1s0x2dd2311805c1c03b:0x34390ebe6c64e886?sa=X&amp;ved=1t:242&amp;ictx=111" target="_blank" rel="noopener noreferrer" style="position:relative;margin-top:auto;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(38,38,38,0.4);padding-bottom:6px;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.16em;color:#262626" style-hover="border-bottom-color:#262626;color:#262626"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#262626"></path></svg>Open in Google Maps</a>
+      </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="timeline" style="position:relative;box-sizing:border-box;padding:0;overflow:hidden;isolation:isolate">
+    <div data-m="tl" style="position:relative;overflow:hidden;box-sizing:border-box;margin:0;background:#f6f4f1;display:flex;justify-content:center;align-items:center;padding:clamp(8px,2cqw,24px) clamp(16px,5cqw,72px) clamp(40px,6cqw,80px)">
+      <div style="position:relative;width:100%;max-width:560px;box-sizing:border-box;background:#fbf7ee;padding:clamp(32px,4cqw,48px);text-align:center;isolation:isolate;overflow:hidden">
+      <img src="assets/day-bg-sm.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 68%;transform:scale(1.15);transform-origin:center 68%;z-index:-2">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:-1"></div>
+      <p style="margin:0;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;line-height:1.2;color:#ffffff">the day</p>
+      <h2 style="margin:clamp(6px,1cqw,14px) 0 clamp(24px,3cqw,36px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#ffffff">Order of celebration</h2>
+      <ul style="position:relative;margin:0 auto;padding:0;list-style:none;display:flex;flex-direction:column;gap:clamp(22px,3cqw,32px);text-align:left;align-items:flex-start;width:fit-content">
+        <sc-for list="{{ schedule }}" as="item" hint-placeholder-count="4">
+          <li style="position:relative;padding-left:28px;border-left:1px solid rgba(255,255,255,0.55)">
+            <span aria-hidden="true" style="position:absolute;left:-5px;top:10px;width:9px;height:9px;border-radius:50%;background:#ffffff"></span>
+            <span style="display:block;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.18em;color:#ffffff">{{ item.time }}</span>
+            <p style="margin:6px 0 0;font-family:'Instrument Serif',serif;font-size:clamp(19px,2.2cqw,24px);font-weight:400;letter-spacing:-0.005em;line-height:1.2;color:#ffffff">{{ item.title }}</p>
+          </li>
+        </sc-for>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dress" style="position:relative;overflow:hidden;isolation:isolate;padding:0 24px">
+    <img src="assets/dress-pizza.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 60%;z-index:-2">
+    <div aria-hidden="true" data-m="vellum" style="position:absolute;inset:clamp(14px,2.4cqw,28px) clamp(8px,2.4cqw,28px);background-color:rgba(246,245,241,0.7);background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27180%27%20height=%27180%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.85%27%20numOctaves=%273%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.35%20%200%200%200%200%200.33%20%200%200%200%200%200.3%20%200%200%200%200.09%200%27/%3E%3C/filter%3E%3Crect%20width=%27100%%27%20height=%27100%%27%20filter=%27url%28%23n%29%27/%3E%3C/svg%3E);background-size:180px 180px;-webkit-backdrop-filter:blur(7px) saturate(0.85);backdrop-filter:blur(7px) saturate(0.85);box-shadow:0 0 0 1px rgba(255,255,255,0.35) inset, 0 1px 2px rgba(0,0,0,0.12), 0 22px 48px rgba(0,0,0,0.22);z-index:-1"></div>
+    <div data-m="dress-mid" style="max-width:640px;margin:0 auto;box-sizing:border-box;padding:clamp(40px,5cqw,64px) 0">
+    <div>
+    <div style="box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <p style="margin:0;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#857f78">dress code</p>
+      <h2 style="margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#262626">Midnight luxury</h2>
+      <p style="margin:20px auto 0;max-width:460px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">Floor-length gowns and dark, tailored suits or tuxedos in deep, near-black shades — silk, satin and a little shimmer for an evening by the water. A sleek pantsuit or dark midi dress is just as welcome. Heels may struggle on grass and sand, so a block heel or flat is the kinder choice.</p>
+      <ul style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <li style="display:flex;align-items:center;gap:8px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:16px;height:16px;flex-shrink:0"><circle cx="12" cy="12" r="9" fill="none" stroke="#857f78" stroke-width="1.6"></circle><path d="M6 18 18 6" fill="none" stroke="#857f78" stroke-width="1.6"></path></svg>No white for ladies</li>
+        <li style="display:flex;align-items:center;gap:8px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:16px;height:16px;flex-shrink:0"><circle cx="12" cy="12" r="9" fill="none" stroke="#857f78" stroke-width="1.6"></circle><path d="M6 18 18 6" fill="none" stroke="#857f78" stroke-width="1.6"></path></svg>No batik for men</li>
+      </ul>
+    <div aria-hidden="true" style="margin:28px auto 0;display:flex;align-items:center;gap:14px;width:min(100%,220px)">
+      <span style="flex:1;height:1px;background:rgba(38,38,38,0.22)"></span>
+      <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+      <span style="flex:1;height:1px;background:rgba(38,38,38,0.22)"></span>
+    </div>
+    <p style="margin:24px 0 0;text-align:center;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;line-height:1.2;color:#857f78">the palette</p>
+    <ul data-m="palette" style="position:relative;margin:20px auto 0;padding:0;max-width:440px;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:clamp(20px,2.6cqw,32px)">
+      <li style="flex:0 0 auto;text-align:center">
+        <span style="display:block;width:clamp(48px,10cqw,64px);aspect-ratio:1;margin:0 auto;border-radius:9999px;box-shadow:0 0 0 3px #ffffff, 0 0 0 4px rgba(38,38,38,0.25);background:#0c172b" aria-hidden="true"></span>
+        <span style="margin-top:16px;display:block;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#262626">Midnight Navy</span>
+        <span style="margin-top:4px;display:block;font-size:10px;font-weight:300;letter-spacing:0.12em;color:#857f78">#0C172B</span>
+      </li>
+      <li style="flex:0 0 auto;text-align:center">
+        <span style="display:block;width:clamp(48px,10cqw,64px);aspect-ratio:1;margin:0 auto;border-radius:9999px;box-shadow:0 0 0 3px #ffffff, 0 0 0 4px rgba(38,38,38,0.25);background:#1f1f1f" aria-hidden="true"></span>
+        <span style="margin-top:16px;display:block;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#262626">Charcoal</span>
+        <span style="margin-top:4px;display:block;font-size:10px;font-weight:300;letter-spacing:0.12em;color:#857f78">#1F1F1F</span>
+      </li>
+      <li style="flex:0 0 auto;text-align:center">
+        <span style="display:block;width:clamp(48px,10cqw,64px);aspect-ratio:1;margin:0 auto;border-radius:9999px;box-shadow:0 0 0 3px #ffffff, 0 0 0 4px rgba(38,38,38,0.25);background:#241921" aria-hidden="true"></span>
+        <span style="margin-top:16px;display:block;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#262626">Dark Aubergine</span>
+        <span style="margin-top:4px;display:block;font-size:10px;font-weight:300;letter-spacing:0.12em;color:#857f78">#241921</span>
+      </li>
+    </ul>
+    <p style="margin:24px auto 0;max-width:420px;text-align:center;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#262626;text-wrap:pretty">Let these colours inspire you — they are a guide, not a limit, so any deep, dark tone in the same spirit is welcome.</p>
+    </div>
+    </div>
+    </div>
+    
+  </section>
+
+  <section id="rsvp" style="position:relative;overflow:hidden;padding:clamp(40px,5cqw,64px) 24px;width:100%;box-sizing:border-box">
+    <img src="assets/rsvp-bg-3.jpg" alt="" aria-hidden="true" style="{{ rsvpBgStyle }}">
+    <div aria-hidden="true" style="{{ rsvpScrimStyle }}"></div>
+    <div style="position:relative;max-width:680px;margin:0 auto;box-sizing:border-box;border:1px solid rgba(38,38,38,0.18);padding:3px">
+    <div data-m="rsvp-inner" style="position:relative;box-sizing:border-box;border:1px solid rgba(38,38,38,0.28);background:rgba(255,255,255,0.45);padding:clamp(28px,4cqw,48px)">
+    <div style="text-align:center">
+      <p style="position:relative;margin:0;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#000000">kindly confirm your</p>
+      <h2 style="position:relative;margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#000000">Attendance</h2>
+      <div aria-hidden="true" style="position:relative;margin:clamp(20px,3vh,32px) auto 0;display:flex;align-items:center;gap:14px;width:min(100%,220px)">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+      </div>
+      <p style="position:relative;margin-top:18px;font-family:'Instrument Serif',serif;font-size:20px;font-style:italic;font-weight:300;color:#000000">Dear {{ partyName }}</p>
+      <p style="position:relative;margin:8px auto 0;max-width:360px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#000000;text-wrap:pretty">Your invitation reflects the maximum number of seats reserved for your household.</p>
+      <p style="position:relative;margin-top:8px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:#000000">PLEASE RSVP BELOW</p>
+    </div>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;text-align:center;display:flex;flex-direction:column;gap:8px">
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-size:22px;font-weight:300;color:#000000">Thank you</p>
+        <p style="margin:0;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#000000">{{ sentMessage }}</p>
+        <button type="button" onClick="{{ editReply }}" style="align-self:center;margin-top:6px;background:transparent;border:0;border-bottom:1px solid #000000;padding:0 0 6px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#000000;cursor:pointer">Change reply</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <form style="margin-top:24px;display:flex;flex-direction:column;gap:20px;text-align:left" onSubmit="{{ onSubmit }}">
+      <div>
+        <span style="display:flex;align-items:center;gap:10px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:#000000"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Will you attend?</span>
+        <div role="radiogroup" aria-label="Will you attend?" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" role="radio" aria-checked="{{ yesChecked }}" onClick="{{ acceptYes }}" style="{{ attendYesStyle }}"><span aria-hidden="true" style="{{ attendYesRule }}"></span>Yes</button>
+          <button type="button" role="radio" aria-checked="{{ noChecked }}" onClick="{{ acceptNo }}" style="{{ attendNoStyle }}"><span aria-hidden="true" style="{{ attendNoRule }}"></span>No</button>
+        </div>
+      </div>
+      <sc-if value="{{ isAttending }}" hint-placeholder-val="{{ false }}">
+      <div style="display:contents">
+      <fieldset style="margin:0;padding:0;border:0;min-width:0">
+        <legend style="padding:0;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:#000000"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"></path><path d="M16 5.2a3.2 3.2 0 0 1 0 5.9M18 14.6c2.1.7 3.5 2.6 3.5 5.4"></path></svg>Who is attending?</legend>
+        <div style="margin-top:10px;display:flex;flex-direction:column;border:1px solid #000000;background:rgba(255,255,255,0.6)">
+          <sc-for list="{{ guestRows }}" as="g" hint-placeholder-count="2">
+            <label style="{{ g.rowStyle }}">
+              <input type="checkbox" checked="{{ g.checked }}" onChange="{{ g.toggle }}" style="margin:0;width:16px;height:16px;flex-shrink:0;accent-color:#000000;cursor:pointer">
+              <span>{{ g.name }}</span>
+            </label>
+          </sc-for>
+        </div>
+        <p aria-live="polite" style="margin:6px 0 0;font-family:'Roboto',sans-serif;font-size:11px;font-weight:300;line-height:1.6;color:#000000">{{ paxLabel }}</p>
+      </fieldset>
+      <sc-if value="{{ offersStay }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <span style="display:flex;align-items:center;gap:10px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:#000000"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"></path><path d="M3 20h18M9 20v-6h6v6"></path></svg>Accommodation</span>
+        <div role="radiogroup" aria-label="Accommodation" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" role="radio" aria-checked="{{ hotelYesChecked }}" onClick="{{ hotelYes }}" style="{{ hotelYesStyle }}"><span aria-hidden="true" style="{{ hotelYesRule }}"></span>Please arrange my room</button>
+          <button type="button" role="radio" aria-checked="{{ hotelNoChecked }}" onClick="{{ hotelNo }}" style="{{ hotelNoStyle }}"><span aria-hidden="true" style="{{ hotelNoRule }}"></span>I'll arrange my own</button>
+        </div>
+        <p style="margin:6px 0 0;font-family:'Roboto',sans-serif;font-size:11px;font-weight:300;line-height:1.6;color:#000000">Rooms are held at the guest hotel; we will be in touch with the details and rates.</p>
+      </div>
+      </sc-if>
+      </div>
+      </sc-if>
+      <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin:0;font-family:'Roboto',sans-serif;font-size:11px;font-weight:300;line-height:1.6;color:#8a1f1f">{{ formError }}</p>
+      </sc-if>
+      <button type="submit" style="align-self:flex-start;background:transparent;border:0;border-bottom:1px solid #000000;padding:0 0 8px;font-size:11px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#000000;cursor:pointer">Send reply</button>
+    </form>
+    </sc-if>
+    </div>
+    </div>
+  </section>
+
+  <section id="gifts" style="padding:0;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0">
+    <div style="position:relative;overflow:hidden;box-sizing:border-box;min-height:clamp(340px,38cqw,480px);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4cqw,56px)">
+      <img src="assets/gifts-bg.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,0,0,0.35)"></div>
+      <p style="position:relative;margin:0;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#ffffff">a note on gifts</p>
+      <h2 style="position:relative;margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#ffffff">Wedding Gifts</h2>
+    </div>
+    <div style="position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4cqw,56px)">
+      <img src="assets/gifts-details-bg.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,0,0,0.55)"></div>
+      <p style="position:relative;margin:0;max-width:420px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#ffffff">If you would like to mark the occasion, we have included a few details below.</p>
+      <dl data-m="gift-dl" style="position:relative;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 20px;align-items:start">
+        <div>
+        <p style="margin:0 0 4px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.24em;color:rgba(255,255,255,0.75)">IDR</p>
+        <sc-for list="{{ giftRowsIdr }}" as="row" hint-placeholder-count="3">
+          <div style="display:flex;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,0.35);padding:10px 0">
+            <span style="flex:0 0 108px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:rgba(255,255,255,0.85)">{{ row.label }}</span>
+            <dd style="flex:1;min-width:0;margin:0;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#ffffff;overflow-wrap:anywhere">{{ row.value }}</dd>
+            <sc-if value="{{ row.canCopy }}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ row.copy }}" style="flex-shrink:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,0.5);padding-bottom:3px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#ffffff;cursor:pointer" style-hover="color:#ffffff;border-bottom-color:#ffffff">copy</button>
+            </sc-if>
+          </div>
+        </sc-for>
+        </div>
+        <div>
+        <p style="margin:0 0 4px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.24em;color:rgba(255,255,255,0.75)">AUD</p>
+        <sc-for list="{{ giftRowsAud }}" as="row" hint-placeholder-count="4">
+          <div style="display:flex;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,0.35);padding:10px 0">
+            <span style="flex:0 0 108px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.18em;color:rgba(255,255,255,0.85)">{{ row.label }}</span>
+            <dd style="flex:1;min-width:0;margin:0;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#ffffff;overflow-wrap:anywhere">{{ row.value }}</dd>
+            <sc-if value="{{ row.canCopy }}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ row.copy }}" style="flex-shrink:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,0.5);padding-bottom:3px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;color:#ffffff;cursor:pointer" style-hover="color:#ffffff;border-bottom-color:#ffffff">copy</button>
+            </sc-if>
+          </div>
+        </sc-for>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" style="padding:44px 24px;max-width:1100px;margin:0 auto">
+    <div style="text-align:center">
+      <p style="margin:0;white-space:nowrap;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#857f78">notes for the day</p>
+      <h2 style="margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#262626">Questions</h2>
+      <div aria-hidden="true" style="margin:clamp(20px,3vh,32px) auto 0;display:flex;align-items:center;gap:14px;width:min(100%,220px)">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+      </div>
+    </div>
+    <dl style="margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(18px,2.4cqw,28px);align-items:start">
+      <sc-for list="{{ faqs }}" as="faq" hint-placeholder-count="5">
+        <div style="{{ faq.noteStyle }}">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-size:18px;font-style:italic;line-height:1;color:#857f78">?</span>
+            <span aria-hidden="true" style="flex:1;height:1px;background:rgba(38,38,38,0.18)"></span>
+          </div>
+          <dt style="font-family:'Instrument Serif',serif;font-size:19px;font-weight:300;line-height:1.25;color:#262626">{{ faq.q }}</dt>
+          <dd style="margin:0;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;line-height:1.6;color:#4a4540">{{ faq.a }}</dd>
+          <sc-if value="{{ faq.link }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ faq.link }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(38,38,38,0.4);padding-bottom:3px;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.16em;color:#262626"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:12px;height:12px;flex-shrink:0"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#262626"></path></svg>{{ faq.linkText }}</a>
+          </sc-if>
+        </div>
+      </sc-for>
+    </dl>
+  </section>
+
+  <section id="gallery" style="position:relative;padding:72px 0 0;background:#ebe6de;overflow:hidden">
+    <div style="text-align:center;padding:0 24px">
+      <p style="margin:0;font-family:'Instrument Serif',serif;font-size:15px;font-weight:300;font-style:italic;text-transform:lowercase;color:#857f78">before the day</p>
+      <h2 style="margin-top:clamp(6px,1cqw,14px);font-family:'Instrument Serif',serif;font-size:50px;font-weight:300;text-transform:uppercase;line-height:1.0;letter-spacing:-0.005em;color:#262626">In photographs</h2>
+      <div aria-hidden="true" style="margin:clamp(20px,3vh,32px) auto 0;display:flex;align-items:center;gap:14px;width:min(100%,220px)">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+        <img src="assets/monogram-alpha.png" alt="" style="width:14px;height:auto;flex-shrink:0">
+        <span style="flex:1;height:1px;background:rgba(38,38,38,0.28)"></span>
+      </div>
+      <p style="margin:16px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.22em;color:#5c564f"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5c564f" stroke-width="1.3"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="#5c564f" stroke-width="1.3" stroke-linecap="round"></path></svg>Tap a photo to view larger</p>
+    </div>
+    <div style="padding:clamp(32px,5cqw,64px) clamp(12px,3cqw,40px) clamp(56px,7cqw,96px)">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2cqw,16px)">
+      <sc-for list="{{ galleryPhotos }}" as="p" hint-placeholder-count="15">
+        <div draggable="true" onClick="{{ p.open }}" onDragStart="{{ p.onDragStart }}" onDragOver="{{ p.onDragOver }}" onDragLeave="{{ p.onDragLeave }}" onDrop="{{ p.onDrop }}" onDragEnd="{{ p.onDragEnd }}" style="{{ p.boxStyle }}"><img src="{{ p.src }}" alt="{{ p.alt }}" draggable="false" style="{{ p.style }}"></div>
+      </sc-for>
+    </div>
+    </div>
+  </section>
+
+  <section id="closing" style="padding:20px 24px 32px;text-align:center">
+    <div style="position:relative;width:clamp(64px,8cqw,96px);margin:0 auto;padding-top:clamp(10px,1.1cqw,12px)">
+      <svg aria-hidden="true" viewBox="0 0 24 20" style="position:absolute;left:31.5%;top:3px;transform:translateX(-50%);width:14%;height:auto;overflow:visible"><path d="M6 1h12l5 6-11 12L1 7z" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"></path><path d="M1 7h22M9 1 7 7l5 12 5-12-2-6" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"></path></svg>
+      <img src="assets/monogram.png" alt="Oliver &amp; Angela monogram" style="display:block;width:100%;height:auto">
+    </div>
+    <p style="margin:12px auto 0;max-width:520px;font-family:'Instrument Serif',serif;font-size:16px;font-weight:300;font-style:italic;color:#857f78">with all our love, we hope you’ll be there</p>
+  </section>
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="Photo preview" onClick="{{ lbClose }}" style="position:fixed;inset:0;z-index:1000;background:rgba(12,11,10,0.92);display:flex;align-items:center;justify-content:center;padding:56px 12px;box-sizing:border-box">
+      <img src="{{ lbSrc }}" alt="{{ lbAlt }}" onClick="{{ lbStop }}" onTouchStart="{{ lbTouchStart }}" onTouchEnd="{{ lbTouchEnd }}" style="display:block;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+      <button type="button" aria-label="Close" onClick="{{ lbClose }}" style="position:absolute;top:10px;right:10px;width:44px;height:44px;background:transparent;border:0;color:#ffffff;font-size:28px;font-weight:300;line-height:1;cursor:pointer">×</button>
+      <button type="button" aria-label="Previous photo" onClick="{{ lbPrev }}" style="position:absolute;left:4px;top:50%;transform:translateY(-50%);width:44px;height:64px;background:transparent;border:0;color:#ffffff;font-family:'Instrument Serif',serif;font-size:34px;line-height:1;cursor:pointer">‹</button>
+      <button type="button" aria-label="Next photo" onClick="{{ lbNext }}" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:64px;background:transparent;border:0;color:#ffffff;font-family:'Instrument Serif',serif;font-size:34px;line-height:1;cursor:pointer">›</button>
+      <p style="position:absolute;bottom:16px;left:0;right:0;margin:0;text-align:center;font-size:10px;font-weight:300;text-transform:uppercase;letter-spacing:0.24em;color:rgba(255,255,255,0.8)">{{ lbCount }}</p>
+    </div>
+  </sc-if>
+  </sc-if>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showCountdown&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;eventDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2027-08-28T16:00:00+08:00&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;timelineCrop&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:82,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;The day&quot;},&quot;timelineCropX&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:30,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;The day&quot;},&quot;timelineZoom&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:100,&quot;max&quot;:180,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;The day&quot;},&quot;storyCrop&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:79,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Our story&quot;},&quot;storyZoom&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:100,&quot;max&quot;:200,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Our story&quot;},&quot;storyRatio&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2.27,&quot;min&quot;:0.7,&quot;max&quot;:2.6,&quot;step&quot;:0.02,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Our story&quot;},&quot;rsvpBgX&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:50,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Attendance&quot;},&quot;rsvpBgY&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:50,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Attendance&quot;},&quot;rsvpBgZoom&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:100,&quot;max&quot;:220,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Attendance&quot;},&quot;rsvpScrim&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:45,&quot;min&quot;:0,&quot;max&quot;:90,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Attendance&quot;}}">
+class Component extends DCLogic {
+  state = { now: Date.now(), attending: null, hotel: null, opened: false, ticked: null, sent: false, formError: "" };
+
+  // Sample data until the real guest list is connected. Keyed by RSVP token (?t=...).
+  static PARTIES = {
+    abc123: { party_name: "The Wijaya Family", max_pax: 4, offers_stay: true, guests: [
+      { id: "g-bw", name: "Budi Wijaya" }, { id: "g-sw", name: "Sari Wijaya" },
+      { id: "g-dw", name: "Dewi Wijaya" }, { id: "g-aw", name: "Arya Wijaya" } ] },
+    hl4821: { party_name: "Hannah Lee", max_pax: 1, offers_stay: false, guests: [ { id: "g-hl", name: "Hannah Lee" } ] }
+  };
+  // Apps Script web app URL for OA | RSVP Database. When set, the party (Parties: party_name,
+  // guest_names) is looked up by the link's ?t= token and RSVPs are saved to the RSVPs tab.
+  static RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzphQy9B2C3VngF6HYrePgoK0MfkXy9VeT0Tln2LAOGthPuDllMgFfl0i30_wGS-RrD/exec";
+  // Shows the sample party when a link has no token, so the design can be previewed. Set to false at launch.
+  static PREVIEW_WITHOUT_TOKEN = true;
+
+  linkToken() {
+    try { const q = new URLSearchParams(window.location.search); return q.get("t") || q.get("rsvp") || null; } catch (e) { return null; }
+  }
+  usesSheet() { return !!Component.RSVP_ENDPOINT && !(Component.PREVIEW_WITHOUT_TOKEN && !this.linkToken()); }
+
+  async loadParty() {
+    if (!this.usesSheet()) return;
+    const token = this.linkToken();
+    const none = { token, party_name: "", max_pax: 0, offers_stay: false, guests: [], invalid: true };
+    if (!token) return this.setState({ party: none });
+    try {
+      const res = await fetch(Component.RSVP_ENDPOINT + "?t=" + encodeURIComponent(token));
+      const d = await res.json();
+      if (!d || !d.ok) return this.setState({ party: none });
+      this.setState({ party: { token, party_name: d.party_name, max_pax: d.max_pax, offers_stay: !!d.offers_stay, guests: d.guests || [] } });
+    } catch (e) { this.setState({ party: none }); }
+  }
+
+  getParty() {
+    if (this.usesSheet()) return this.state.party || { token: this.linkToken(), party_name: "", max_pax: 0, offers_stay: false, guests: [], loading: true };
+    if (this._party) return this._party;
+    let token = null;
+    try {
+      const q = new URLSearchParams(window.location.search);
+      token = [q.get("t"), q.get("rsvp")].find((v) => v && Component.PARTIES[v]) || null;
+    } catch (e) {}
+    // Fallback for previews/test links without a valid code: first sample party.
+    if (!token) token = Object.keys(Component.PARTIES)[0];
+    this._party = { token, ...Component.PARTIES[token] };
+    return this._party;
+  }
+
+  tickedIds() {
+    const p = this.getParty();
+    return this.state.ticked ?? p.guests.map((g) => g.id);
+  }
+
+  submitRsvp = async (e) => {
+    e.preventDefault();
+    const p = this.getParty();
+    const att = this.state.attending;
+    if (p.loading) return this.setState({ formError: "One moment, we're still loading your invitation." });
+    if (p.invalid) return this.setState({ formError: "We couldn't find your invitation. Please open the personal link we sent you, or contact Oliver or Angela." });
+    if (!att) return this.setState({ formError: "Please let us know if you will attend." });
+    const ids = att === "yes" ? this.tickedIds() : [];
+    if (att === "yes" && !this.state.hotel) return this.setState({ formError: "Please choose an accommodation option." });
+    const payload = {
+      rsvp_token: p.token,
+      attending: att,
+      attending_guest_ids: ids,
+      pax: ids.length,
+      accommodation: att === "yes" ? (this.state.hotel === "yes" ? "arrange" : "own") : null,
+      submitted_at: new Date().toISOString()
+    };
+    console.log("RSVP payload", payload);
+    if (this.usesSheet()) {
+      try { const res = await fetch(Component.RSVP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const d = await res.json().catch(() => null);
+        if (!d || !d.ok) throw new Error((d && d.error) || "not saved"); }
+      catch (err) { return this.setState({ formError: "Sorry, your reply could not be sent. Please try again." }); }
+    }
+    this.setState({ sent: true, formError: "", lastPayload: payload });
+  };
+
+  timelineImgRef = (el) => { this.timelineImg = el; this.applyTimelineCrop(); };
+  timelineFgRef = (el) => { this.timelineFg = el; this.applyTimelineCrop(); };
+  timelineFg2Ref = (el) => { this.timelineFg2 = el; this.applyTimelineCrop(); };
+  applyTimelineCrop() {
+    const pos = (this.props.timelineCropX ?? 30) + "% " + (this.props.timelineCrop ?? 82) + "%";
+    const t = "scale(" + (this.props.timelineZoom ?? 100) / 100 + ")";
+    [this.timelineImg, this.timelineFg, this.timelineFg2].forEach((el) => {
+      if (!el) return;
+      el.style.objectPosition = pos;
+      el.style.transform = t;
+    });
+    if (this.timelineFg) {
+      const m = "radial-gradient(ellipse " + (this.props.cutoutW ?? 5) + "% " + (this.props.cutoutH ?? 32) + "% at " + (this.props.cutoutX ?? 55) + "% " + (this.props.cutoutY ?? 82) + "%, #000 55%, rgba(0,0,0,0) 100%)";
+      this.timelineFg.style.webkitMaskImage = m;
+      this.timelineFg.style.maskImage = m;
+    }
+    if (this.timelineFg2) {
+      const m2 = "radial-gradient(ellipse " + (this.props.groomW ?? 5) + "% " + (this.props.groomH ?? 32) + "% at " + (this.props.groomX ?? 51) + "% " + (this.props.groomY ?? 82) + "%, #000 55%, rgba(0,0,0,0) 100%)";
+      this.timelineFg2.style.webkitMaskImage = m2;
+      this.timelineFg2.style.maskImage = m2;
+    }
+  }
+  storyImgRef = (el) => { this.storyImg = el; this.applyStoryCrop(); };
+  storyBoxRef = (el) => { this.storyBox = el; this.applyStoryCrop(); };
+  applyStoryCrop() {
+    if (this.storyImg) {
+      this.storyImg.style.objectPosition = "center " + (this.props.storyCrop ?? 16) + "%";
+      this.storyImg.style.transform = "scale(" + (this.props.storyZoom ?? 100) / 100 + ")";
+    }
+    if (this.storyBox) this.storyBox.style.aspectRatio = String(this.props.storyRatio ?? 2.27);
+  }
+  galleryRef = (el) => { this.gallery = el; };
+  galleryItems() { return this.gallery ? Array.from(this.gallery.querySelectorAll("figure")) : []; }
+  galleryNearest() {
+    const g = this.gallery; if (!g) return 0;
+    const c = g.scrollLeft + g.clientWidth / 2; let best = 0, bd = Infinity;
+    this.galleryItems().forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  galleryCenter(f) { const g = this.gallery; g.scrollTo({ left: f.offsetLeft + f.offsetWidth / 2 - g.clientWidth / 2, behavior: "smooth" }); }
+  onGalleryScroll = () => { const i = this.galleryNearest(); if (i !== (this.state.gIdx ?? 0)) this.setState({ gIdx: i }); };
+  galleryGo(dir) {
+    const items = this.galleryItems(); if (!items.length) return;
+    this.galleryCenter(items[Math.max(0, Math.min(items.length - 1, this.galleryNearest() + dir))]);
+  }
+  onGalleryDown = (e) => {
+    if (e.pointerType !== "mouse" || !this.gallery) return;
+    this.drag = { x: e.clientX, left: this.gallery.scrollLeft };
+    this.gallery.style.scrollSnapType = "none"; this.gallery.style.cursor = "grabbing";
+  };
+  onGalleryMove = (e) => { if (this.drag) this.gallery.scrollLeft = this.drag.left - (e.clientX - this.drag.x); };
+  onGalleryUp = () => {
+    if (!this.drag) return; this.drag = null;
+    const g = this.gallery; g.style.cursor = "grab";
+    this.galleryCenter(this.galleryItems()[this.galleryNearest()]);
+    setTimeout(() => { g.style.scrollSnapType = "x mandatory"; }, 450);
+  };
+  galleryPhotos() {
+    const base = [
+      ["gallery-museum.jpg", "Oliver and Angela in an art gallery", "center 40%"],
+      ["gallery-records.jpg", "Oliver and Angela in a record store", "52% 60%"],
+      ["gallery-9.jpg", "Oliver and Angela with coffee on a bench by a graffiti wall", "center 62%"],
+      ["gallery-440.jpg", "Oliver and Angela walking across a sand dune", "center 72%"],
+      ["gallery-609.jpg", "Oliver and Angela on a clifftop by the sea", "center 60%"],
+      ["gallery-645.jpg", "Oliver and Angela at sunset on the beach", "center 35%"],
+      ["gallery-bread.jpg", "Oliver and Angela eating sandwiches by a brick wall", "center 40%"],
+      ["gallery-364.jpg", "Oliver and Angela eating pizza on the steps at night", "center 45%"],
+      ["gallery-380.jpg", "Oliver and Angela in a photobooth", "72% 68%"],
+      ["gallery-fashion.jpg", "Oliver and Angela in a fashion exhibition", "center 72%"],
+      ["gallery-625.jpg", "Oliver and Angela running along a clifftop at dusk", "center 72%"],
+      ["gallery-candelabra.jpg", "Oliver and Angela behind a gilded candelabra in a museum", "center 50%"],
+      ["gallery-667.jpg", "Oliver and Angela dancing on the beach at dusk", "center 65%"],
+      ["gallery-wall.jpg", "Oliver and Angela by a concrete wall", "34% 88%", 1.45],
+      ["gallery-678.jpg", "Oliver and Angela walking barefoot on the beach at night", "center 58%"]
+    ];
+    let order = this.state.gOrder;
+    if (!order) { try { order = JSON.parse(localStorage.getItem("oa-gallery-order") || "null"); } catch (e) {} }
+    const names = base.map((b) => b[0]);
+    const defaultOrder = ["gallery-9.jpg","gallery-bread.jpg","gallery-records.jpg","gallery-380.jpg","gallery-wall.jpg","gallery-364.jpg","gallery-609.jpg","gallery-645.jpg","gallery-fashion.jpg","gallery-667.jpg","gallery-440.jpg","gallery-678.jpg","gallery-candelabra.jpg","gallery-625.jpg","gallery-museum.jpg"];
+    if (!Array.isArray(order) || order.length !== names.length || !names.every((n) => order.includes(n))) order = defaultOrder;
+    const byName = Object.fromEntries(base.map((b) => [b[0], b]));
+    const { gDrag, gOver } = this.state;
+    return order.map((name, i) => {
+      const [file, alt, pos, zoom] = byName[name];
+      const outline = gOver === i && gDrag !== i ? "outline:2px solid #262626;outline-offset:3px;" : "";
+      return {
+        src: "assets/" + file, alt,
+        open: () => this.lbSet(i),
+        boxStyle: "overflow:hidden;aspect-ratio:1;cursor:grab;transition:opacity 200ms;opacity:" + (gDrag === i ? 0.4 : 1) + ";" + outline,
+        style: "display:block;width:100%;height:100%;object-fit:cover;object-position:" + pos + ";transform:scale(" + (zoom || 1) + ");transform-origin:" + pos,
+        onDragStart: (e) => { e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(i)); } catch (x) {} this.setState({ gDrag: i }); },
+        onDragOver: (e) => { e.preventDefault(); if (this.state.gOver !== i) this.setState({ gOver: i }); },
+        onDragLeave: () => { if (this.state.gOver === i) this.setState({ gOver: null }); },
+        onDrop: (e) => {
+          e.preventDefault();
+          const from = this.state.gDrag;
+          if (from == null || from === i) return this.setState({ gDrag: null, gOver: null });
+          const next = order.slice(); [next[from], next[i]] = [next[i], next[from]];
+          try { localStorage.setItem("oa-gallery-order", JSON.stringify(next)); } catch (x) {}
+          this.setState({ gOrder: next, gDrag: null, gOver: null });
+        },
+        onDragEnd: () => this.setState({ gDrag: null, gOver: null })
+      };
+    });
+  }
+  coupleSecRef = (el) => { this.coupleSec = el; this.applyCouple(); };
+  coupleImgRef = (el) => { this.coupleImg = el; this.applyCouple(); };
+  brideRef = (el) => { this.brideEl = el; this.applyCouple(); };
+  scrollHintRef = (el) => { this.scrollHint = el; this.applyCouple(); };
+  groomRef = (el) => { this.groomEl = el; this.applyCouple(); };
+  onCoupleScroll = () => { if (!this.coupleRaf) this.coupleRaf = requestAnimationFrame(() => { this.coupleRaf = 0; this.applyCouple(); }); };
+  applyCouple() {
+    const sec = this.coupleSec, img = this.coupleImg;
+    if (!sec || !img) return;
+    const r = sec.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    const seg = (a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const bZ = seg(0.06, 0.24) - seg(0.40, 0.52);
+    const gZ = seg(0.56, 0.72) - seg(0.86, 0.98);
+    let s = 1, fx = 50, fy = 50;
+    if (bZ > 0.001) { s = 1 + 2.3 * bZ; fx = 49; fy = 40; }
+    else if (gZ > 0.001) { s = 1 + 2.3 * gZ; fx = 14; fy = 56; }
+    const cl = (v) => Math.min(100 - 50 / s, Math.max(50 / s, v));
+    img.style.transform = "scale(" + s + ") translate(" + (50 - cl(fx)) + "%, " + (50 - cl(fy)) + "%)";
+    const mobile = true;
+    if (this.scrollHint) this.scrollHint.style.opacity = String(1 - seg(0.88, 0.96));
+    const bT = seg(0.16, 0.26) - seg(0.40, 0.48);
+    const gT = seg(0.64, 0.74) - seg(0.86, 0.94);
+    const set = (el, o, lift) => { if (!el) return; el.style.opacity = String(o); el.style.transform = lift ? "translateY(" + ((1 - o) * 12) + "px)" : ""; el.style.pointerEvents = o < 0.5 ? "none" : ""; };
+    if (mobile) { set(this.brideEl, bT, true); set(this.groomEl, gT, true); }
+    else { set(this.brideEl, 1 - 0.8 * gZ, false); set(this.groomEl, 1 - 0.8 * bZ, false); }
+  }
+  setupReveal() {
+    if (this.revealIO || !this.state.opened || !("IntersectionObserver" in window)) return;
+    const sel = "main section:not(#opening):not(#couple):not(#closing) :is(h2, p, li, dt, dd, form > div, form > button, [data-m=\"dv-wrap\"] > div > div)";
+    const els = Array.from(document.querySelectorAll(sel)).filter((el) => !/transform/.test(el.getAttribute("style") || "") && !el.closest("[data-reveal]"));
+    this.revealIO = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.style.transitionDelay = (300 + i++ * 180) + "ms";
+        en.target.classList.add("is-in");
+        this.revealIO.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    els.forEach((el) => { el.setAttribute("data-reveal", ""); this.revealIO.observe(el); });
+    const secs = Array.from(document.querySelectorAll("main section:not(#opening):not(#closing)"));
+    this.secIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        this.secIO.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
+    secs.forEach((s) => { s.setAttribute("data-reveal-sec", ""); this.secIO.observe(s); });
+  }
+  lbSet(i) {
+    const n = 15;
+    const idx = i == null ? null : (i + n) % n;
+    document.body.style.overflow = idx == null ? "" : "hidden";
+    this.setState({ lb: idx });
+  }
+  onLbKey = (e) => {
+    if (this.state.lb == null) return;
+    if (e.key === "Escape") this.lbSet(null);
+    else if (e.key === "ArrowRight") this.lbSet(this.state.lb + 1);
+    else if (e.key === "ArrowLeft") this.lbSet(this.state.lb - 1);
+  };
+  componentDidUpdate() { this.applyTimelineCrop(); this.applyStoryCrop(); this.applyCouple(); this.setupReveal(); }
+
+  componentDidMount() {
+    this.loadParty();
+    window.addEventListener("scroll", this.onCoupleScroll, { passive: true });
+    window.addEventListener("resize", this.onCoupleScroll);
+    window.addEventListener("keydown", this.onLbKey);
+    const t0 = Date.now();
+    const cover = document.querySelector("#opening img");
+    const imgReady = new Promise((r) => { if (!cover || cover.complete) r(); else { cover.addEventListener("load", r, { once: true }); cover.addEventListener("error", r, { once: true }); } });
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([Promise.all([imgReady, fontsReady]), new Promise((r) => setTimeout(r, 8000))]).then(() => {
+      setTimeout(() => {
+        this.setState({ loaderFading: true });
+        setTimeout(() => this.setState({ loaderDone: true }), 750);
+      }, Math.max(0, 1400 - (Date.now() - t0)));
+    });
+    this.applyTimelineCrop();
+    this.applyStoryCrop();
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener("scroll", this.onCoupleScroll); window.removeEventListener("resize", this.onCoupleScroll); if (this.revealIO) this.revealIO.disconnect(); if (this.secIO) this.secIO.disconnect(); }
+
+  optionStyle(active) {
+    return "flex:1 1 160px;min-height:36px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 12px;border:1px solid #000000;border-radius:0;cursor:pointer;font-family:'Roboto',sans-serif;font-size:11px;font-weight:300;line-height:1.6;letter-spacing:0;transition:background-color 250ms,color 250ms;background:" + (active ? "#000000" : "rgba(255,255,255,0.6)") + ";color:" + (active ? "#ffffff" : "#000000");
+  }
+  ruleStyle(active) {
+    return "display:none";
+  }
+
+  renderVals() {
+    const target = new Date(this.props.eventDate ?? "2027-08-28T16:00:00+08:00").getTime();
+    let diff = Math.max(0, target - this.state.now);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const minutes = Math.floor(diff / 60000) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const gp = this.galleryPhotos();
+    const withCopy = (rows) => rows.map((r) => ({ ...r, canCopy: !!r.canCopy, copy: () => navigator.clipboard && navigator.clipboard.writeText(r.value) }));
+    const giftsIdr = withCopy([
+      { label: "Bank", value: "[TO BE ADDED]" },
+      { label: "Account name", value: "[TO BE ADDED]" },
+      { label: "Account number", value: "[TO BE ADDED]", canCopy: true }
+    ]);
+    const giftsAud = withCopy([
+      { label: "Bank", value: "[TO BE ADDED]" },
+      { label: "Account name", value: "[TO BE ADDED]" },
+      { label: "SWIFT code", value: "[TO BE ADDED]", canCopy: true },
+      { label: "BSB", value: "[TO BE ADDED]", canCopy: true },
+      { label: "Account number", value: "[TO BE ADDED]", canCopy: true }
+    ]);
+
+    return {
+      timelineImgRef: this.timelineImgRef,
+      timelineFgRef: this.timelineFgRef,
+      timelineFg2Ref: this.timelineFg2Ref,
+      storyImgRef: this.storyImgRef,
+      storyBoxRef: this.storyBoxRef,
+      coupleSecRef: this.coupleSecRef,
+      coupleImgRef: this.coupleImgRef,
+      brideRef: this.brideRef,
+      groomRef: this.groomRef,
+      scrollHintRef: this.scrollHintRef,
+      opened: this.state.opened,
+      showLoader: !this.state.loaderDone,
+      loaderOpacity: this.state.loaderFading ? 0 : 1,
+      openInvitation: () => {
+        this.setState({ opened: true }, () => {
+          const el = document.getElementById("couple");
+          if (el) window.scrollTo({ top: el.offsetTop, behavior: "smooth" });
+        });
+      },
+      showCountdown: this.props.showCountdown ?? true,
+      cdDays: String(days),
+      cdHours: pad(hours),
+      cdMinutes: pad(minutes),
+      cdSeconds: pad(seconds),
+      schedule: [
+        { time: "4.00 PM", title: "Holy Matrimony", note: "The ceremony, followed by a flower shower." },
+        { time: "5.00 PM", title: "Cocktail Hour", note: "Canapés and drinks while we take photographs." },
+        { time: "7.00 PM", title: "Dinner Reception", note: "Dinner, speeches, dancing and cake." },
+        { time: "10.00 PM", title: "Afterparty", note: "Drinks and music in the Living Room until 1.00 AM." }
+      ],
+      giftRowsIdr: giftsIdr,
+      giftRowsAud: giftsAud,
+      faqs: [
+        { q: "How do I get to the venue?", a: "A shuttle will run from the guest hotel to Amarta Beach Retreat between 2.00 and 3.00 PM, and will return guests from 9.00 PM onward. The drive from La Tropica in Canggu to Amarta takes about 45 minutes, depending on traffic. If you are making your own way, the venue is in Tabanan, roughly 90 minutes from Ngurah Rai International Airport." },
+        { q: "Where is the guest hotel?", a: "Our guest hotel is La Tropica in Canggu.", link: "https://maps.app.goo.gl/zSUEY3hkrwrWrGLA8", linkText: "Open in Google Maps" },
+        { q: "Can we bring our children?", a: "Little ones who can sit in a baby high chair are warmly welcome. As seating at the venue is limited, we are unfortunately unable to offer separate seats for older children, and we hope you understand. If you will need a baby high chair, please reach out to Oliver or Angela and we will arrange one for you." },
+        { q: "Is the celebration outdoors?", a: "The ceremony and dinner are outdoors by the beach. August is dry season in Bali, but evenings are breezy, so a light layer is a good idea." },
+        { q: "What time should I arrive?", a: "Please arrive by 3.45 PM so you are seated before the ceremony begins at 4.00 PM." }
+      ].map((f, i) => {
+        const colors = ["#f3e6cf", "#e3e8dc", "#f1e1dc", "#e9e4dc", "#e8e2ec"];
+        const rot = [-1.6, 1.2, -0.8, 1.8, -1.2][i % 5];
+        return { ...f, noteStyle: "position:relative;box-sizing:border-box;background:#ffffff;padding:clamp(22px,2.4cqw,30px) clamp(20px,2.2cqw,26px);display:flex;flex-direction:column;gap:8px;border:1px solid rgba(38,38,38,0.55);outline:1px solid rgba(38,38,38,0.18);outline-offset:-7px;box-shadow:0 10px 22px rgba(38,38,38,0.07)" };
+      }),
+      acceptYes: () => this.setState({ attending: "yes", ticked: null, formError: "" }),
+      acceptNo: () => this.setState({ attending: "no", formError: "" }),
+      hotelYes: () => this.setState({ hotel: "yes", formError: "" }),
+      hotelNo: () => this.setState({ hotel: "no", formError: "" }),
+      isAttending: this.state.attending === "yes",
+      yesChecked: String(this.state.attending === "yes"),
+      noChecked: String(this.state.attending === "no"),
+      hotelYesChecked: String(this.state.hotel === "yes"),
+      hotelNoChecked: String(this.state.hotel === "no"),
+      partyName: this.getParty().party_name || "Guest",
+      offersStay: true,
+      guestRows: this.getParty().guests.map((g, i) => {
+        const on = this.tickedIds().includes(g.id);
+        return {
+          name: g.name,
+          checked: on,
+          rowStyle: "display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;font-family:'Roboto',sans-serif;font-size:13px;font-weight:300;color:#000000" + (i ? ";border-top:1px solid rgba(0,0,0,0.25)" : ""),
+          toggle: () => {
+            const cur = this.tickedIds();
+            const next = cur.includes(g.id) ? cur.filter((x) => x !== g.id) : this.getParty().guests.map((x) => x.id).filter((x) => x === g.id || cur.includes(x));
+            this.setState(next.length ? { ticked: next } : { ticked: null, attending: "no" });
+          }
+        };
+      }),
+      paxLabel: (this.state.attending === "yes" ? this.tickedIds().length : 0) + " of " + this.getParty().max_pax + " attending",
+      sent: !!this.state.sent,
+      notSent: !this.state.sent,
+      formError: this.state.formError || "",
+      sentMessage: this.state.lastPayload && this.state.lastPayload.attending === "yes"
+        ? "We have your reply for " + this.state.lastPayload.pax + " of " + this.getParty().max_pax + ". We can't wait to celebrate with you."
+        : "We're sorry you can't make it, and we'll miss you on the day.",
+      editReply: () => this.setState({ sent: false }),
+      attendYesStyle: this.optionStyle(this.state.attending === "yes"),
+      attendNoStyle: this.optionStyle(this.state.attending === "no"),
+      attendYesRule: this.ruleStyle(this.state.attending === "yes"),
+      attendNoRule: this.ruleStyle(this.state.attending === "no"),
+      hotelYesStyle: this.optionStyle(this.state.hotel === "yes"),
+      hotelNoStyle: this.optionStyle(this.state.hotel === "no"),
+      hotelYesRule: this.ruleStyle(this.state.hotel === "yes"),
+      hotelNoRule: this.ruleStyle(this.state.hotel === "no"),
+      rsvpBgStyle: "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:" + (this.props.rsvpBgX ?? 50) + "% " + (this.props.rsvpBgY ?? 50) + "%;transform:scale(" + ((this.props.rsvpBgZoom ?? 100) / 100) + ")",
+      rsvpScrimStyle: "position:absolute;inset:0;background:rgba(250,248,245," + ((this.props.rsvpScrim ?? 45) / 100) + ")",
+      galleryRef: this.galleryRef,
+      onGalleryScroll: this.onGalleryScroll,
+      onGalleryDown: this.onGalleryDown,
+      onGalleryMove: this.onGalleryMove,
+      onGalleryUp: this.onGalleryUp,
+      galleryPrev: () => this.galleryGo(-1),
+      galleryNext: () => this.galleryGo(1),
+      galleryCount: String((this.state.gIdx ?? 0) + 1).padStart(2, "0") + " / 06",
+      galleryPhotos: gp,
+      lbOpen: this.state.lb != null,
+      lbSrc: this.state.lb != null ? gp[this.state.lb].src : "",
+      lbAlt: this.state.lb != null ? gp[this.state.lb].alt : "",
+      lbCount: this.state.lb != null ? String(this.state.lb + 1).padStart(2, "0") + " / " + gp.length : "",
+      lbClose: () => this.lbSet(null),
+      lbStop: (e) => e.stopPropagation(),
+      lbPrev: (e) => { e.stopPropagation(); this.lbSet(this.state.lb - 1); },
+      lbNext: (e) => { e.stopPropagation(); this.lbSet(this.state.lb + 1); },
+      lbTouchStart: (e) => { this.lbX = e.touches[0].clientX; },
+      lbTouchEnd: (e) => { const dx = e.changedTouches[0].clientX - (this.lbX ?? 0); if (Math.abs(dx) > 40) this.lbSet(this.state.lb + (dx < 0 ? 1 : -1)); },
+      resetGallery: () => { try { localStorage.removeItem("oa-gallery-order"); } catch (e) {} this.setState({ gOrder: null }); },
+      onSubmit: this.submitRsvp
+    };
+  }
+}
+</script>
+</body>
+</html>
